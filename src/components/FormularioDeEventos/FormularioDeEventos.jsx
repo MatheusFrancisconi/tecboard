@@ -6,7 +6,7 @@ import { TituloFormulario } from "../TituloFormulario/TituloFormulario";
 import { Botao } from "../Botao";
 import { ListaSuspensa } from "../ListaSuspensa";
 
-export function FormularioDeEvento({ temas }) {
+export function FormularioDeEvento({ temas, aoSubmeter }) {
   function formSubmtido(formData) {
     console.log("deu certo!", formData);
     const evento = {
@@ -17,7 +17,7 @@ export function FormularioDeEvento({ temas }) {
       data: new Date(formData.get("dataEvento")),
       titulo: formData.get("nomeEvento"),
     };
-    console.log("esse é o evento: ", evento);
+    aoSubmeter(evento);
   }
 
   return (

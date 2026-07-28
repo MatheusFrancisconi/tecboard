@@ -24,18 +24,26 @@ function App() {
     },
   ];
 
+  function adiconarEvento(novoEvento) {
+    // Lógica para adicionar evento
+    eventos.push(novoEvento)
+    console.log('eventos -> ', eventos )
+  }
   return (
     <main>
       <header>
         <img src="/logo.png" alt="" />
       </header>
       <Banner />
-      <FormularioDeEvento temas={temas} />
+      <FormularioDeEvento temas={temas} aoSubmeter={adiconarEvento} />
       {temas.map(function (item) {
         return (
           <section key={item.id}>
             <Tema tema={item} />
-            <CardEvento evento={eventos[0]} />
+            {eventos.map(function (item, index) {
+              return <CardEvento evento={item} key={index}/>
+            })}
+            
           </section>
         );
       })}
