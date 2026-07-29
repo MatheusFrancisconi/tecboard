@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 import { Banner } from "./components/Banner";
 import { CardEvento } from "./components/CardEvento";
@@ -6,6 +7,9 @@ import { Tema } from "./components/Tema";
 
 //props é um objeto
 function App() {
+
+  
+
   const temas = [
     { id: 1, nome: "front-end" },
     { id: 2, nome: "back-end" },
@@ -15,20 +19,21 @@ function App() {
     { id: 6, nome: "cloud" },
   ];
 
-  const eventos = [
+  const [eventos, setEventos] = useState([
     {
       capa: "https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png",
       tema: temas[0],
       data: new Date(),
       titulo: "Mulheres no Front",
-    },
-  ];
+    }
+  ])
+
 
   function adiconarEvento(novoEvento) {
     // Lógica para adicionar evento
-    eventos.push(novoEvento)
-    console.log('eventos -> ', eventos )
+    setEventos([...eventos, novoEvento])
   }
+
   return (
     <main>
       <header>
