@@ -7,9 +7,6 @@ import { Tema } from "./components/Tema";
 
 //props é um objeto
 function App() {
-
-  
-
   const temas = [
     { id: 1, nome: "front-end" },
     { id: 2, nome: "back-end" },
@@ -25,13 +22,12 @@ function App() {
       tema: temas[0],
       data: new Date(),
       titulo: "Mulheres no Front",
-    }
-  ])
-
+    },
+  ]);
 
   function adiconarEvento(novoEvento) {
     // Lógica para adicionar evento
-    setEventos([...eventos, novoEvento])
+    setEventos([...eventos, novoEvento]);
   }
 
   return (
@@ -41,17 +37,27 @@ function App() {
       </header>
       <Banner />
       <FormularioDeEvento temas={temas} aoSubmeter={adiconarEvento} />
-      {temas.map(function (item) {
-        return (
-          <section key={item.id}>
-            <Tema tema={item} />
-            {eventos.map(function (item, index) {
-              return <CardEvento evento={item} key={index}/>
-            })}
-            
-          </section>
-        );
-      })}
+      <section className="container">
+        {temas.map(function (tema) {
+          if (!eventos.some(function (evento) {
+            return evento.tema.id == tema.id
+          })) {
+            return null
+          }
+          return (
+            <section key={tema.id}>
+              <Tema tema={tema} />
+              <div className="eventos">
+                {eventos.filter(function (evento){
+                  return evento.tema.id == tema.id
+                }).map(function (evento, index) {
+                  return <CardEvento evento={evento} key={index} />;
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </section>
     </main>
   );
 }
